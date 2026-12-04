@@ -16,6 +16,8 @@ Réalisés par : Yaye Adji Aminatou Yabre \& Fatima Zahra Diop
 
 | VNC / noVNC | \[rapport\_VNC\_noVNC.md](tp-vnc/rapport\_VNC\_noVNC.md) |
 
+| DHCP | \[rapport.md](tp-dhcp/rapport.md) |
+
 
 
 Chaque dossier contient le rapport au format Word, sa version Markdown et les captures d'écran.
