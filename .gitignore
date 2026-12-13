@@ -1,1 +1,8 @@
 ~$*
+*.secret
+*.env
+credentials*
+smbcred*
+*.key
+*.pem
+id_*
