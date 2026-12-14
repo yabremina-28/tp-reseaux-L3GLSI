@@ -12,6 +12,7 @@ PWD_FILE = "/etc/smarttech/passwords.secret"  # hors dépôt, lignes "user:motde
 GLOBAL = """[global]
    workgroup = WORKGROUP
    server string = SMARTTECH srv
+   netbios aliases = fichiers bureau
    server role = standalone server
    interfaces = lo 192.168.56.10/24
    bind interfaces only = yes
