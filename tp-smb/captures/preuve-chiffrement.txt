@@ -1,0 +1,4 @@
+Preuve du chiffrement sur le partage direction (tcpdump, port 445, enp0s8)
+Texte recherché : CONFIDENTIEL-SMARTTECH-12345
+Sans chiffrement : 1 occurrence(s) en clair
+Avec smb encrypt = required : 0 occurrence(s)
