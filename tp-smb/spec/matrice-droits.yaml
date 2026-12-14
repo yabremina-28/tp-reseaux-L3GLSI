@@ -1,0 +1,30 @@
+# Matrice des droits SMARTTECH : qui accède à quoi
+# niveaux : ecriture (lecture + écriture), lecture, aucun
+
+groupes:
+  - glsi
+  - direction
+
+utilisateurs:
+  - nom: bouki
+    groupes: [glsi]
+  - nom: toto
+    groupes: [glsi]
+  - nom: dg
+    groupes: [glsi, direction]
+
+partages:
+  projets:
+    chemin: /srv/samba/projets
+    chiffrement: false
+    acces:
+      glsi: ecriture
+  direction:
+    chemin: /srv/samba/direction
+    chiffrement: true
+    acces:
+      direction: ecriture
+  homes:
+    chemin: /srv/samba/homes
+    chiffrement: false
+    acces: proprietaire
