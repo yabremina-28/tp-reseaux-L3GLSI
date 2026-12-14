@@ -6,3 +6,4 @@ smbcred*
 *.key
 *.pem
 id_*
+*.pcap
