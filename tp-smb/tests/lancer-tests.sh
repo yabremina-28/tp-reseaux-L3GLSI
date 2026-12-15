@@ -23,8 +23,8 @@ python3 -c 'import yaml' 2>/dev/null || { echo "python3-yaml manquant"; exit 2; 
 # ---------- fonctions Samba ----------
 smb(){  # smb utilisateur motdepasse partage "commandes" : succes = aucun code d'erreur ni NT_STATUS
   local u="$1" p="$2" sh="$3" cmd="$4" out rc
-  if [[ -z $u ]]; then out=$(smbclient "//$FICHIERS/$sh" -N -c "$cmd" 2>&1 </dev/null </dev/null)
-  else out=$(PASSWD="$p" smbclient "//$FICHIERS/$sh" -U "$u" -c "$cmd" 2>&1 </dev/null </dev/null); fi
+  if [[ -z $u ]]; then out=$(smbclient "//$FICHIERS/$sh" -N -c "$cmd" 2>&1 </dev/null)
+  else out=$(PASSWD="$p" smbclient "//$FICHIERS/$sh" -U "$u" -c "$cmd" 2>&1 </dev/null); fi
   rc=$?
   [[ $rc -eq 0 && $out != *NT_STATUS* ]]
 }
