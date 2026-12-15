@@ -1,0 +1,1 @@
+//pc-win.glsi.lan/direction /mnt/direction cifs credentials=/etc/smb-creds-direction,vers=3.0,uid=1000,gid=1000,_netdev,nofail,x-systemd.automount 0 0
