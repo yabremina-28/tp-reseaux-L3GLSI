@@ -22,8 +22,8 @@ python3 -c 'import yaml' 2>/dev/null || { echo "python3-yaml manquant"; exit 2; 
 # ---------- fonctions Samba ----------
 smb(){  # smb utilisateur motdepasse partage "commandes" : succes = aucun code d'erreur ni NT_STATUS
   local u="$1" p="$2" sh="$3" cmd="$4" out rc
-  if [[ -z $u ]]; then out=$(smbclient "//$FICHIERS/$sh" -N -c "$cmd" 2>&1)
-  else out=$(PASSWD="$p" smbclient "//$FICHIERS/$sh" -U "$u" -c "$cmd" 2>&1); fi
+  if [[ -z $u ]]; then out=$(smbclient "//$FICHIERS/$sh" -N -c "$cmd" 2>&1 </dev/null)
+  else out=$(PASSWD="$p" smbclient "//$FICHIERS/$sh" -U "$u" -c "$cmd" 2>&1 </dev/null); fi
   rc=$?
   [[ $rc -eq 0 && $out != *NT_STATUS* ]]
 }
@@ -33,7 +33,7 @@ smb_ro(){ smb "$1" "$2" "$3" "ls" || return 1
   if smb "$1" "$2" "$3" "put /etc/hostname t-ro-$$.txt"; then smb "$1" "$2" "$3" "del t-ro-$$.txt"; return 1; fi; return 0; }
 smb_none(){ ! smb "$1" "$2" "$3" "ls"; }
 smb_guest(){ ! smb "" "" "$1" "ls"; }
-smb_enc(){ PASSWD="$2" smbclient "//$FICHIERS/$3" -U "$1" --client-protection=encrypt -c ls 2>&1 | grep -q NT_STATUS && return 1; return 0; }
+^smb_enc(){ PASSWD="$2" smbclient "//$FICHIERS/$3" -U "$1" --client-protection=encrypt -c ls 2>&1 </dev/null | grep -q NT_STATUS && return 1; return 0; }
 
 # ---------- mots de passe (fichier local, jamais dans Git) ----------
 declare -A PW
