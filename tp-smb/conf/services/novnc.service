@@ -1,0 +1,13 @@
+[Unit]
+Description=noVNC (websockify) sur le reseau hote uniquement
+After=vncserver.service
+Requires=vncserver.service
+
+[Service]
+User=askee
+ExecStart=/usr/bin/websockify --web /usr/share/novnc 192.168.56.10:6080 localhost:5901
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

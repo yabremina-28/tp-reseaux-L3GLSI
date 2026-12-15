@@ -1,0 +1,16 @@
+[Unit]
+Description=TightVNC server (display :1)
+After=network.target
+
+[Service]
+Type=forking
+User=askee
+ExecStartPre=-/bin/rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
+ExecStart=/usr/bin/vncserver :1 -localhost -geometry 1280x720
+ExecStop=/usr/bin/vncserver -kill :1
+PIDFile=/home/askee/.vnc/%H:1.pid
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
