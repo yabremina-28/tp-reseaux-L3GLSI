@@ -34,7 +34,11 @@ smb_ro(){ smb "$1" "$2" "$3" "ls" || return 1
   if smb "$1" "$2" "$3" "put /etc/hostname t-ro-$$.txt"; then smb "$1" "$2" "$3" "del t-ro-$$.txt"; return 1; fi; return 0; }
 smb_none(){ ! smb "$1" "$2" "$3" "ls"; }
 smb_guest(){ ! smb "" "" "$1" "ls"; }
-^smb_enc(){ PASSWD="$2" smbclient "//$FICHIERS/$3" -U "$1" --client-protection=encrypt -c ls 2>&1 </dev/null </dev/null | grep -q NT_STATUS && return 1; return 0; }
+smb_enc(){  # session chiffree : doit lister le partage SANS erreur NT_STATUS
+  local out
+  out=$(PASSWD="$2" smbclient "//$FICHIERS/$3" -U "$1" --client-protection=encrypt -c ls 2>&1 </dev/null)
+  [[ $? -eq 0 && $out != *NT_STATUS* ]]
+}
 
 # ---------- mots de passe (fichier local, jamais dans Git) ----------
 declare -A PW
