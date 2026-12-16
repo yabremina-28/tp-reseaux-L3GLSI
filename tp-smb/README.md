@@ -2,7 +2,7 @@
 
 Partage de fichiers sécurisé entre Windows et Linux, intégré à Kea (DHCP), bind9 (DNS), SSH, RDP et noVNC. Le détail, les captures et le rapport de tests sont dans [RAPPORT.md](RAPPORT.md).
 
-Binôme : Amina [NOM] et Fatima Zahra DIOP (ESP/UCAD, L3 GLSI).
+Binôme : Yaye Adji Aminatou YABRE et Fatima Zahra DIOP (ESP/UCAD, L3 GLSI).
 
 ## Machines
 

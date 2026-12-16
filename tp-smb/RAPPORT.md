@@ -4,8 +4,9 @@
 |---|---|
 | **Établissement** | École Supérieure Polytechnique (ESP/UCAD), Dakar |
 | **Filière** | L3 GLSI |
-| **Binôme** | Amina [NOM] et Fatima Zahra DIOP |
-| **Enseignant** | [à compléter] |
+| **Binôme** | Yaye Adji Aminatou YABRE et Fatima Zahra DIOP |
+| **Module** | Services Réseaux Avancés |
+| **Enseignant** | Keba GUEYE |
 | **Date** | 16 décembre 2026 |
 
 > Aucun mot de passe ne figure dans ce dépôt, dans les captures ni dans ce rapport. Le mot de passe de la base Kea est remplacé par `XXXX` dans `conf/kea/kea-dhcp4.conf`. Les mots de passe des comptes Samba et des tests sont dans des fichiers locaux hors du dépôt.
