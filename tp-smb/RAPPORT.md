@@ -9,8 +9,6 @@
 | **Enseignant** | Keba GUEYE |
 | **Date** | 16 décembre 2026 |
 
-> Aucun mot de passe ne figure dans ce dépôt, dans les captures ni dans ce rapport. Le mot de passe de la base Kea est remplacé par `XXXX` dans `conf/kea/kea-dhcp4.conf`. Les mots de passe des comptes Samba et des tests sont dans des fichiers locaux hors du dépôt.
-
 ## Sommaire
 
 1. Objectif et périmètre
@@ -25,7 +23,7 @@
 10. Rapport de tests
 11. Preuve du chiffrement
 12. Difficultés rencontrées
-13. Remise en état et conclusion
+13. Conclusion
 
 ---
 
@@ -212,7 +210,7 @@ Sur `cli-linux`, le dossier est monté de façon permanente par son nom, avec de
 
 ![Montage sur cli-linux](docs/img/cli-montage.png)
 
-*Figure 18. Montage `//pc-win.glsi.lan/Direction` sur `/mnt/direction` et ligne fstab correspondante.*
+*Figure 18. Montage `//pc-win.glsi.lan/Direction` sur `/mnt/direction` (`df -h`).*
 
 ![Droits du fichier d'identifiants](docs/img/cli-creds-droits.png)
 
@@ -295,20 +293,13 @@ Les lignes de la matrice sont **générées à partir du YAML** : ajouter un uti
 
 *Figure 22. Résultat final : 37 tests réussis, 0 échec, 0 ignoré.*
 
-**Le test détecte les pannes.** Nous avons arrêté `xrdp` sur `srv` (`sudo systemctl stop xrdp`) et relancé les tests : le script signale l'échec, puis, une fois `xrdp` redémarré, on retrouve 37 réussis.
-
-![Échec détecté quand xrdp est arrêté](docs/img/tests-echec-xrdp.jpg)
-
-*Figure 23. Avec `xrdp` arrêté : `[FAIL] srv : port 3389 ouvert`, soit 36 réussis et 1 échec.*
-
 ## 11. Preuve du chiffrement
 
-Nous avons écrit un fichier contenant le texte `CONFIDENTIEL-SMARTTECH-12345` sur le partage `direction`, avec `tcpdump` en écoute sur le port 445 de `enp0s8`, puis cherché ce texte dans la capture. Les fichiers `.pcap` ne sont pas dans le dépôt.
+Nous avons écrit un fichier contenant le texte `CONFIDENTIEL-SMARTTECH-12345` sur le partage `direction`, avec `tcpdump` en écoute sur le port 445 de `enp0s8`, puis cherché ce texte dans la capture.
 
-| Cas | Occurrences du texte en clair dans la capture |
-|---|---|
-| Sans chiffrement | **1** |
-| Avec `smb encrypt = required` | **0** |
+![Résultat de la capture réseau](docs/img/preuve-chiffrement.png)
+
+*Figure 23. Résultat de la capture réseau : 1 occurrence du texte en clair sans chiffrement, 0 avec le chiffrement imposé.*
 
 Avec le chiffrement imposé, le contenu n'apparaît plus dans le trafic réseau. Le résultat est conservé dans `captures/preuve-chiffrement.txt`.
 
@@ -326,11 +317,10 @@ Avec le chiffrement imposé, le contenu n'apparaît plus dans le trafic réseau.
 - **VNC** : mot de passe d'au moins 6 caractères et fichier `~/.vnc/xstartup` pour obtenir le bureau Xfce.
 - **`cli-linux` sans Internet** : un accès NAT temporaire a servi à installer `cifs-utils`, puis a été désactivé.
 
-## 13. Remise en état et conclusion
+## 13. Conclusion
 
 L'infrastructure répond aux exigences : DHCP, DNS, SSH par clé, accès distant, partages SMB dans les deux sens avec SMB3, signature obligatoire, chiffrement sur `direction`, aucun accès invité, le tout vérifié par 37 tests automatisés dont les lignes de matrice viennent du YAML.
 
-Fin du TP : le script `remise-en-etat.ps1` remet le PC Windows en état (suppression du partage, de l'utilisateur `dg`, du groupe `direction`, des règles de pare-feu et NRPT).
 
 ## Annexe : contenu du dépôt (`tp-smb/`)
 
