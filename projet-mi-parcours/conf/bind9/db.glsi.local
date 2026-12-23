@@ -1,0 +1,12 @@
+$TTL 3600
+@   IN  SOA srv-glsi.glsi.local. admin.glsi.local. ( 2026122301 3600 900 604800 3600 )
+@              IN  NS  srv-glsi.glsi.local.
+srv-glsi       IN  A   192.168.56.10
+dns            IN  A   192.168.56.10
+dhcp           IN  A   192.168.56.10
+fichiers       IN  A   192.168.56.10
+projets        IN  A   192.168.56.10
+comptabilite   IN  A   192.168.56.10
+administratif  IN  A   192.168.56.10
+client1        IN  A   192.168.56.50
+pc-direction   IN  A   192.168.56.1
